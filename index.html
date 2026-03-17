@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>平台简报 - Proprietary Exploit - by Jacky</title>
+  <meta
+    name="description"
+    content="平台简报 - Proprietary Exploit - by Jacky。该页面以三层策略体系为核心：GTO baseline、population tendencies 与 proprietary exploit strategy。"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #f5f2eb;
+      --paper: rgba(255, 255, 255, 0.78);
+      --paper-strong: rgba(255, 255, 255, 0.94);
+      --ink: #132033;
+      --muted: #5f6d7e;
+      --line: rgba(19, 32, 51, 0.12);
+      --line-strong: rgba(19, 32, 51, 0.2);
+      --accent: #1f63d8;
+      --accent-soft: rgba(31, 99, 216, 0.1);
+      --accent-deep: #123e8e;
+      --success: #0f7a52;
+      --warm: #b8792f;
+      --shadow-lg: 0 24px 70px rgba(15, 26, 44, 0.12);
+      --shadow-md: 0 18px 40px rgba(15, 26, 44, 0.08);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --container: min(1180px, calc(100vw - 40px));
+      --display: clamp(3rem, 9vw, 7.8rem);
+      --h1: clamp(2rem, 4vw, 3.5rem);
+      --h2: clamp(1.45rem, 2.8vw, 2.25rem);
+      --h3: clamp(1rem, 1.4vw, 1.15rem);
+      --body: clamp(0.97rem, 1.25vw, 1.08rem);
+      --small: clamp(0.8rem, 0.95vw, 0.92rem);
+      --section-pad: clamp(3.5rem, 8vw, 7rem);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Manrope", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(31, 99, 216, 0.14), transparent 24%),
+        radial-gradient(circle at 85% 18%, rgba(184, 121, 47, 0.12), transparent 18%),
+        linear-gradient(180deg, #f8f5ef 0%, #f5f2eb 100%);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    ::selection {
+      background: rgba(31, 99, 216, 0.14);
+    }
+
+    .shell {
+      width: var(--container);
+      margin: 0 auto;
+    }
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(245, 242, 235, 0.8);
+      border-bottom: 1px solid rgba(19, 32, 51, 0.08);
+    }
+
+    .site-nav .shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #3277ef 0%, #174da8 100%);
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      box-shadow: 0 14px 30px rgba(31, 99, 216, 0.24);
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-eyebrow {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .brand-title {
+      margin-top: 3px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-byline {
+      margin-top: 3px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .nav-links a {
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      border-radius: 999px;
+      transition: background 160ms ease, color 160ms ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--ink);
+    }
+
+    .hero {
+      padding: clamp(3rem, 7vw, 6rem) 0 var(--section-pad);
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 26px;
+      grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+      align-items: end;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(19, 32, 51, 0.1);
+      background: rgba(255, 255, 255, 0.6);
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      margin: 18px 0 0;
+      font-family: "Instrument Serif", serif;
+      font-size: var(--display);
+      font-weight: 400;
+      line-height: 0.92;
+      letter-spacing: -0.06em;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent-deep);
+    }
+
+    .hero-copy {
+      margin-top: 24px;
+      max-width: 760px;
+      font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+      line-height: 1.75;
+      color: #233346;
+    }
+
+    .hero-panel {
+      background: var(--paper);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: var(--shadow-lg);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent), rgba(31, 99, 216, 0.2), rgba(184, 121, 47, 0.75));
+    }
+
+    .panel-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .hero-panel h2 {
+      margin: 12px 0 0;
+      font-size: clamp(1.5rem, 2vw, 2rem);
+      line-height: 1.2;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-panel p {
+      margin: 14px 0 0;
+      font-size: var(--body);
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .hero-stats {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mini-stat {
+      border-radius: 18px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(19, 32, 51, 0.08);
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: clamp(1.4rem, 2vw, 1.95rem);
+      letter-spacing: -0.05em;
+    }
+
+    .mini-stat span {
+      display: block;
+      margin-top: 6px;
+      font-size: var(--small);
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .section {
+      padding: 0 0 var(--section-pad);
+    }
+
+    .section-head {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: "Instrument Serif", serif;
+      font-weight: 400;
+      font-size: var(--h1);
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+    }
+
+    .section-head p {
+      margin: 0;
+      font-size: var(--body);
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .grid-4,
+    .grid-3,
+    .grid-2 {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-1 {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      background: var(--paper-strong);
+      border: 1px solid rgba(19, 32, 51, 0.08);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 24px;
+    }
+
+    .card h3 {
+      margin: 12px 0 0;
+      font-size: var(--h3);
+      letter-spacing: -0.03em;
+    }
+
+    .card p,
+    .card li {
+      font-size: var(--body);
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .prose-card {
+      background: var(--paper-strong);
+      border: 1px solid rgba(19, 32, 51, 0.08);
+      border-radius: 26px;
+      box-shadow: var(--shadow-md);
+      padding: 28px;
+    }
+
+    .prose-card h3 {
+      margin: 12px 0 0;
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+      letter-spacing: -0.04em;
+    }
+
+    .prose-card p {
+      margin: 14px 0 0;
+      font-size: var(--body);
+      line-height: 1.84;
+      color: var(--muted);
+      max-width: 960px;
+    }
+
+    .detail-list {
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .detail-list li {
+      padding-left: 18px;
+      position: relative;
+      color: var(--muted);
+      font-size: var(--body);
+      line-height: 1.76;
+    }
+
+    .detail-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.78em;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      transform: translateY(-50%);
+    }
+
+    .detail-list strong {
+      color: var(--ink);
+    }
+
+    .split-note {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 18px;
+      padding: 18px 0;
+      border-top: 1px solid rgba(19, 32, 51, 0.08);
+    }
+
+    .split-note:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .split-note:last-child {
+      padding-bottom: 0;
+    }
+
+    .split-note strong {
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+    }
+
+    .split-note p {
+      margin: 0;
+      max-width: none;
+    }
+
+    .code-block {
+      margin-top: 16px;
+      padding: 20px 22px;
+      border-radius: 20px;
+      background: #0f1725;
+      color: #dce6f2;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: "SFMono-Regular", "Menlo", "Consolas", monospace;
+      font-size: clamp(0.76rem, 0.95vw, 0.9rem);
+      line-height: 1.7;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(19, 32, 51, 0.08);
+      background: rgba(31, 99, 216, 0.06);
+      font-size: 0.82rem;
+      color: var(--accent-deep);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .kicker {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .metric {
+      font-size: clamp(2rem, 3vw, 3rem);
+      letter-spacing: -0.06em;
+      line-height: 1;
+      font-weight: 800;
+      margin-top: 12px;
+    }
+
+    .architecture-frame {
+      padding: 28px;
+      border-radius: 34px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.64)),
+        linear-gradient(135deg, rgba(31, 99, 216, 0.08), rgba(184, 121, 47, 0.08));
+      border: 1px solid rgba(19, 32, 51, 0.08);
+      box-shadow: var(--shadow-lg);
+    }
+
+    pre.diagram {
+      margin: 0;
+      padding: 28px;
+      white-space: pre;
+      overflow-x: auto;
+      border-radius: 24px;
+      background: #0f1725;
+      color: #dfe7f3;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: "SFMono-Regular", "Menlo", "Consolas", monospace;
+      font-size: clamp(0.5rem, 0.8vw, 0.8rem);
+      line-height: 1.5;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-step {
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      padding: 18px 0;
+      border-top: 1px solid rgba(19, 32, 51, 0.08);
+    }
+
+    .timeline-step:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .timeline-step:last-child {
+      padding-bottom: 0;
+    }
+
+    .step-no {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .timeline-step strong {
+      display: block;
+      font-size: 1rem;
+      letter-spacing: -0.03em;
+    }
+
+    .timeline-step p {
+      margin: 7px 0 0;
+      font-size: var(--body);
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .stack-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .stack-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 0;
+      border-top: 1px solid rgba(19, 32, 51, 0.08);
+    }
+
+    .stack-list li:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .stack-list strong {
+      min-width: 130px;
+      font-size: 0.94rem;
+      letter-spacing: -0.03em;
+    }
+
+    .stack-list span {
+      text-align: right;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .band {
+      padding: 36px;
+      border-radius: 34px;
+      background: linear-gradient(135deg, #15243c 0%, #1b2f50 58%, #13376f 100%);
+      color: white;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .band-grid {
+      display: grid;
+      gap: 28px;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+      align-items: center;
+    }
+
+    .band .panel-label,
+    .band p,
+    .band li {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .band h2 {
+      margin: 12px 0 0;
+      font-family: "Instrument Serif", serif;
+      font-weight: 400;
+      letter-spacing: -0.05em;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 0.98;
+    }
+
+    .band ul {
+      margin: 16px 0 0;
+      padding-left: 18px;
+    }
+
+    .band li + li {
+      margin-top: 10px;
+    }
+
+    .appendix-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .appendix-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.9rem;
+      transition: transform 160ms ease, background 160ms ease;
+    }
+
+    .appendix-links a:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .note-list {
+      display: grid;
+      gap: 12px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .note-list li {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(31, 99, 216, 0.06);
+      border: 1px solid rgba(31, 99, 216, 0.08);
+      color: var(--ink);
+      font-size: var(--body);
+      line-height: 1.7;
+    }
+
+    .note-list strong {
+      color: var(--accent-deep);
+    }
+
+    .footer {
+      padding: 0 0 44px;
+    }
+
+    .footer-card {
+      padding: 20px 24px;
+      border-radius: 20px;
+      border: 1px solid rgba(19, 32, 51, 0.08);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 720ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .section-head,
+      .grid-4,
+      .grid-3,
+      .grid-2,
+      .band-grid,
+      .split-note {
+        grid-template-columns: 1fr;
+      }
+
+      .stack-list li {
+        flex-direction: column;
+      }
+
+      .stack-list span {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .site-nav .shell {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+
+      pre.diagram {
+        padding: 18px;
+        font-size: 0.56rem;
+      }
+
+      .architecture-frame,
+      .band,
+      .card,
+      .hero-panel,
+      .prose-card {
+        padding: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="shell">
+      <div class="brand">
+        <span class="brand-mark">P</span>
+        <div class="brand-copy">
+          <div class="brand-eyebrow">平台简报</div>
+          <div class="brand-title">Proprietary Exploit</div>
+          <div class="brand-byline">by Jacky</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#overview">总览</a>
+        <a href="#layers">三层策略</a>
+        <a href="#architecture">架构</a>
+        <a href="#pipeline">训练</a>
+        <a href="#api">API</a>
+        <a href="#data">数据</a>
+        <a href="#runtime">运行时</a>
+        <a href="#platform">平台</a>
+        <a href="#appendix">附录</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero shell" id="overview">
+      <div class="hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">技术架构简报</span>
+          <h1>一个基于 <em>三层策略体系</em> 构建的 proprietary exploit 平台简报。</h1>
+          <p class="hero-copy">
+            这个平台围绕一个非常明确的建模思想展开：高质量的 exploit 策略不应该以孤立黑盒的方式生成，
+            而应该建立在三个彼此对齐的智能层之上，即 GTO baseline、真实场域中的 population tendencies，
+            以及在可验证偏差基础上有意识偏离 baseline 的 proprietary exploit strategy。整个系统的 parser、
+            training pipeline、versioning、API 与前端产品层，都是为了生成、验证、发布并服务这三层策略。
+          </p>
+        </div>
+
+        <aside class="hero-panel reveal">
+          <div class="panel-label">核心命题</div>
+          <h2>整个平台都由三层策略结构驱动。</h2>
+          <p>
+            这个 repo 里几乎所有关键模块，最终都可以映射回一个三层策略系统：
+            GTO baseline 负责提供 equilibrium reference，population tendencies 负责描述真实场域行为，
+            proprietary exploit strategy 负责把可重复的群体偏差转化为可货币化的方向性调整。
+            parser、training、API 和产品界面的职责，本质上都是生产、对比和运营这三层策略。
+          </p>
+          <div class="hero-stats">
+            <div class="mini-stat">
+              <strong>3</strong>
+              <span>策略层：GTO baseline、population tendencies、proprietary exploit strategy</span>
+            </div>
+            <div class="mini-stat">
+              <strong>6</strong>
+              <span>核心系统层：parser、solver、training、serving、web、CLI</span>
+            </div>
+            <div class="mini-stat">
+              <strong>JSON</strong>
+              <span>线上已发布策略产物的主要运行时 source of truth</span>
+            </div>
+            <div class="mini-stat">
+              <strong>vN</strong>
+              <span>带 metadata、diff 与 active pointer 的版本化策略快照</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section shell" id="layers">
+      <div class="section-head">
+        <h2 class="reveal">三层策略体系</h2>
+        <p class="reveal">
+          这个平台最核心的设计，不是前端、不是 API，甚至也不是某一条训练脚本，
+          而是把策略严格拆分成三个可解释层。这种分层方式让系统具备可解释性、
+          可版本化能力，以及真正可商业化的意义。
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="prose-card reveal">
+          <div class="kicker">第一层</div>
+          <h3>GTO baseline</h3>
+          <p>
+            GTO 层是 equilibrium reference model，也就是整个平台的理论锚点。
+            所有对场域行为的观察、偏差识别和 exploit 调整，都必须先相对于这个基线来衡量。
+            没有这一层，系统只能知道大家“在做什么”，却无法判断这些行为在策略上到底是强还是弱。
+          </p>
+          <ul class="detail-list">
+            <li><strong>Purpose:</strong> 为每一个支持的 spot 定义 reference policy。</li>
+            <li><strong>Source:</strong> solver artifacts、curated references 和 batch-generated baseline outputs。</li>
+            <li><strong>Role:</strong> 让 exploit 调整始终建立在可验证 baseline 上，而不是任意偏移。</li>
+          </ul>
+        </article>
+
+        <article class="prose-card reveal">
+          <div class="kicker">第二层</div>
+          <h3>Population tendencies</h3>
+          <p>
+            Population 层是经验观察引擎。它把原始 hand-history 数据转成以 spot 为单位的
+            action frequencies、sample size 和 confidence signals。这一层告诉系统：
+            真实场域到底是怎么打的，而不是理论上应该怎么打。
+          </p>
+          <ul class="detail-list">
+            <li><strong>Purpose:</strong> 按 spot 建立真实世界的行为倾向地图。</li>
+            <li><strong>Source:</strong> 由 hand histories 解析并聚合后的 canonical frequency distributions。</li>
+            <li><strong>Role:</strong> 为 exploit opportunity discovery 提供证据基础。</li>
+          </ul>
+        </article>
+
+        <article class="prose-card reveal">
+          <div class="kicker">第三层</div>
+          <h3>Proprietary exploit strategy</h3>
+          <p>
+            Proprietary 层是真正被产品化的 edge。它的生成方式是：
+            先衡量 population 相对 GTO 的偏离，再用 significance 与 confidence 规则筛掉不可靠信号，
+            最后把剩余偏差转成 bounded exploit adjustments，形成可发布的策略包。
+          </p>
+          <ul class="detail-list">
+            <li><strong>Purpose:</strong> 把场域误校准转化成可控的策略优势。</li>
+            <li><strong>Source:</strong> deviation analysis 加 adjustment 与 validation logic。</li>
+            <li><strong>Role:</strong> 这是平台真正可货币化、也真正有差异化的那一层。</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="band reveal" style="margin-top: 18px;">
+        <div class="band-grid">
+          <div>
+            <div class="panel-label">为什么重要</div>
+            <h2>这个系统的价值，在于它保留了 theory、evidence 与 edge 之间的完整关系。</h2>
+            <p>
+              很多系统可以展示 baseline，也有不少系统可以总结 observed behavior。
+              这个平台更强的地方在于，它把从 baseline 到 population signal、再到 proprietary exploit package
+              的转化路径正式化了，而这正是整个技术栈成立的根本原因。
+            </p>
+          </div>
+          <div>
+            <ul>
+              <li>GTO baseline 回答的是：理论上什么是正确的。</li>
+              <li>Population tendencies 回答的是：真实场域实际上在做什么。</li>
+              <li>Proprietary exploit 回答的是：策略应该如何偏移，才能利用这道差距。</li>
+              <li>平台的其余部分，都是为了计算、验证、发布并服务这条转化链路。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell">
+      <div class="grid-4">
+        <article class="card reveal">
+          <div class="kicker">系统命题</div>
+          <div class="metric">统一</div>
+          <p>
+            单一索引模型 `spot_key` 把 training outputs、API lookups、产品界面以及三层策略对比
+            全部串联成了一个统一系统。
+          </p>
+        </article>
+        <article class="card reveal">
+          <div class="kicker">建模方式</div>
+          <div class="metric">分层</div>
+          <p>
+            平台被有意识地组织成三层策略结构：
+            GTO baseline、population tendencies 和 proprietary exploit strategy，
+            而不是一个不可解释的 monolithic black-box predictor。
+          </p>
+        </article>
+        <article class="card reveal">
+          <div class="kicker">产品交付</div>
+          <div class="metric">在线</div>
+          <p>
+            策略产物在线下训练完成后，被加载到轻量 serving layer 中，
+            以较低运行复杂度支持 Web 与 CLI 两种产品体验。
+          </p>
+        </article>
+        <article class="card reveal">
+          <div class="kicker">扩展准备度</div>
+          <div class="metric">已准备</div>
+          <p>
+            Postgres、Redis、Rust engine abstractions 和 solver automation 都已经在仓库里就位，
+            可以作为下一阶段生产化加固的基础。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell" id="architecture">
+      <div class="section-head">
+        <h2 class="reveal">系统架构</h2>
+        <p class="reveal">
+          整个架构被设计成一条连续 pipeline：从原始 hand histories 出发，
+          生成结构化的 population 与 strategy artifacts，再通过产品界面对外服务。
+          各层都可以独立理解，但真正的价值出现在它们作为闭环共同运行时。
+        </p>
+      </div>
+
+      <div class="architecture-frame reveal">
+        <pre class="diagram">                         ┌──────────────────────────────┐
+                         │        Hand Histories         │
+                         │   GGPoker / raw .txt files    │
+                         └──────────────┬───────────────┘
+                                        │
+                                        ▼
+                    ┌──────────────────────────────────────────┐
+                    │          Rust Parser: core/parser        │
+                    │  - parse hand text                       │
+                    │  - batch process                         │
+                    │  - output CSVs                           │
+                    └──────────────┬───────────────┬───────────┘
+                                   │               │
+                                   │               └─────────────────────┐
+                                   ▼                                     │
+                    ┌──────────────────────────────┐                     │
+                    │ temp/full_parse_output/      │                     │
+                    │ - hands.csv                  │                     │
+                    │ - players.csv                │                     │
+                    │ - actions.csv                │                     │
+                    └──────────────┬───────────────┘                     │
+                                   │                                     │
+                                   ▼                                     │
+                    ┌──────────────────────────────────────────┐          │
+                    │          training/population.py          │          │
+                    │  - aggregate action frequencies          │          │
+                    │  - build population tendencies           │          │
+                    └──────────────┬───────────────────────────┘          │
+                                   │                                      │
+                                   ▼                                      │
+                    ┌──────────────────────────────┐                      │
+                    │ training/population_data.json │                     │
+                    │ training/population_metadata  │                     │
+                    └──────────────┬───────────────┘                      │
+                                   │                                      │
+                                   ▼                                      │
+          ┌────────────────────────────────────────────────────────────┐   │
+          │                    training pipeline                       │   │
+          │  deviation.py  -> adjustment.py -> validation.py          │   │
+          │  compare GTO vs population                                │   │
+          │  generate proprietary exploit strategy                    │   │
+          │  validate via Monte Carlo                                 │   │
+          └──────────────┬─────────────────────────────────────────────┘   │
+                         │                                                 │
+                         ▼                                                 │
+        ┌──────────────────────────────────────────────────────┐           │
+        │              training/deploy.py                      │           │
+        │  - create versioned strategy artifacts              │           │
+        │  - write metadata                                   │           │
+        │  - update active version                            │           │
+        └──────────────┬───────────────────────────────────────┘           │
+                       │                                                   │
+                       ▼                                                   │
+  ┌──────────────────────────────────────────────────────────────────────┐  │
+  │                         training/versions/                          │  │
+  │  active.json   v1/strategy.json   v2/...   v3/...                  │  │
+  └───────────────────────┬─────────────────────────────────────────────┘  │
+                          │                                                │
+                          ▼                                                │
+        ┌──────────────────────────────────────────────────────┐           │
+        │            FastAPI + EngineService                   │◄──────────┘
+        │  - load GTO / population / active proprietary       │
+        │  - build spot_key                                   │
+        │  - lookup 3-layer strategy                          │
+        │  - expose reports / versions / diffs                │
+        └──────────────┬──────────────────────────────┬────────┘
+                       │                              │
+                       ▼                              ▼
+         ┌──────────────────────────┐     ┌──────────────────────────┐
+         │      Next.js Web UI      │     │          CLI             │
+         │  overview / analyze      │     │  lookup / stats / train  │
+         │  population / versions   │     │  version / analysis      │
+         └──────────────────────────┘     └──────────────────────────┘</pre>
+      </div>
+    </section>
+
+    <section class="section shell">
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="kicker">Parser 层</div>
+          <h3>面向高体量 hand histories 的 Rust ingestion</h3>
+          <p>
+            Parser 会并行处理原始文本 hand histories，输出标准化 CSV，
+            同时生成适合 PostgreSQL ingestion 的 schema。也就是说，在任何策略逻辑运行之前，
+            平台已经有了一层高性能的原始数据基础设施。
+          </p>
+        </article>
+        <article class="card reveal">
+          <div class="kicker">Training 层</div>
+          <h3>Population、deviation、proprietary strategy 与 validation</h3>
+          <p>
+            Training stack 会把真实行为数据转成结构化 population tendencies，
+            再衡量其相对 GTO 的偏差，生成 exploitative adjustments，并在部署前验证最终策略。
+          </p>
+        </article>
+        <article class="card reveal">
+          <div class="kicker">Serving 层</div>
+          <h3>低复杂度、具备版本感知能力的在线交付</h3>
+          <p>
+            FastAPI 和 `EngineService` 会把 active artifacts 加载到内存里，
+            使当前策略包可以被产品界面与 CLI 立即查询。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell" id="pipeline">
+      <div class="section-head">
+        <h2 class="reveal">策略生成生命周期</h2>
+        <p class="reveal">
+          整条 training path 被有意识地组织成一个可重复执行的 release pipeline。
+          每个阶段都在改变策略系统的表示形式：从 raw hands，到 structured frequencies，
+          再到 exploitable opportunity、proprietary policy，最后到 versioned deployment。
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card reveal">
+          <div class="timeline">
+            <div class="timeline-step">
+              <span class="step-no">01</span>
+              <div>
+                <strong>加载或生成 GTO baseline</strong>
+                <p>
+                  系统从 `solver/gto_baseline.json` 起步；如果本地有 solver 基础设施，
+                  还可以通过 PioSOLVER 或 curated reference data 进一步生成或扩充这层 baseline。
+                </p>
+              </div>
+            </div>
+            <div class="timeline-step">
+              <span class="step-no">02</span>
+              <div>
+                <strong>计算 population tendencies</strong>
+                <p>
+                  解析后的 hand histories 会被聚合成 `spot_key -> action frequencies`，
+                  并附带 sample size 与 confidence 指标，从而形成平台对真实场域行为的抽象视图。
+                </p>
+              </div>
+            </div>
+            <div class="timeline-step">
+              <span class="step-no">03</span>
+              <div>
+                <strong>衡量相对 baseline 的偏差</strong>
+                <p>
+                  GTO 与 population distribution 会逐 spot 对比，再结合统计显著性与 EV opportunity
+                  估算，识别最值得 exploit 的窗口。
+                </p>
+              </div>
+            </div>
+            <div class="timeline-step">
+              <span class="step-no">04</span>
+              <div>
+                <strong>生成 proprietary exploit strategy</strong>
+                <p>
+                  统计上可靠的偏差会通过受 confidence 与 aggression 参数约束的 bounded、normalized
+                  exploit rules，被转换成 proprietary action-frequency shifts。
+                </p>
+              </div>
+            </div>
+            <div class="timeline-step">
+              <span class="step-no">05</span>
+              <div>
+                <strong>通过 Monte Carlo simulation 做验证</strong>
+                <p>
+                  Proprietary 与 GTO policy 会分别对着 population tendencies 做比较，
+                  以估算 aggregate EV gain、holdout concordance 与 degenerate strategy risk。
+                </p>
+              </div>
+            </div>
+            <div class="timeline-step">
+              <span class="step-no">06</span>
+              <div>
+                <strong>以版本化 release 形式部署</strong>
+                <p>
+                  每个策略包都会被写成 `vN/strategy.json`，同时附带 metadata、diff 和 active pointer，
+                  从而形成可浏览、可对比的 release history。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="kicker">Pipeline 输出</div>
+          <h3>从 training run 到产品可用 release</h3>
+          <pre class="diagram">solver/gto_baseline.json
+          │
+          ▼
+training/population.py
+          │
+          ▼
+training/population_data.json
+          │
+          ▼
+training/deviation.py
+          │
+          ▼
+training/adjustment.py
+          │
+          ▼
+training/validation.py
+          │
+          ▼
+training/deploy.py
+          │
+          ▼
+training/versions/vN/*</pre>
+          <p>
+            这种以 release 为中心的结构，使平台更适合反复迭代策略、保留审计能力以及进行版本并排比较，
+            而不是产出一次性、不可治理的 ad hoc 输出。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell">
+      <div class="section-head">
+        <h2 class="reveal">训练内部机制</h2>
+        <p class="reveal">
+          训练层并不是一个套着几条 heuristics 的单脚本，而是一条分阶段转换 pipeline。
+          它把 population extraction、deviation discovery、exploit generation、validation
+          与 release production 这些职责明确分开，每个阶段都在把策略从原始观察转成可部署产物。
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="prose-card reveal">
+          <div class="kicker">Population 建模</div>
+          <h3>观测到的行为会被聚合成以 spot 为单位的频率分布。</h3>
+          <p>
+            `training/population.py` 在完整 CSV 存在时会直接消费 parser outputs；
+            若不存在，则回退到更弱的 aggregated analysis sources。它的职责是把 hand-level
+            action sequence 转成由 `spot_key` 索引的 canonical spot-level distribution。
+          </p>
+          <ul class="detail-list">
+            <li><strong>Inputs:</strong> `hands.csv`、`players.csv`、`actions.csv`，或更低保真度的 aggregated artifacts。</li>
+            <li><strong>Recognition targets:</strong> preflop RFI、vs RFI defense、blind defense、flop c-bet、对 c-bet 的回应、turn barrel 和后续街行动。</li>
+            <li><strong>Outputs:</strong> 每个生成 spot 的 `action_freqs`、`sample_size` 和 confidence metadata。</li>
+            <li><strong>Role in the system:</strong> 这是把原始行为数据桥接到可建模策略分布的关键步骤。</li>
+          </ul>
+          <div class="code-block">spot_key -&gt; {
+  action_freqs,
+  sample_size,
+  confidence
+}</div>
+        </article>
+
+        <article class="prose-card reveal">
+          <div class="kicker">Deviation 分析</div>
+          <h3>Population 会相对于 GTO 做比较，以识别可 exploit 的偏离。</h3>
+          <p>
+            `training/deviation.py` 会在 shared spots 上对 baseline layer 与 observed population layer
+            做比较。目标不只是发现“行为不同”，而是识别那些在统计上可靠、在经济上也有意义的偏差。
+          </p>
+          <div class="split-note">
+            <strong>Delta 计算</strong>
+            <p>逐 action 对频率做比较，得到带方向的 deviation vector。</p>
+          </div>
+          <div class="split-note">
+            <strong>统计检验</strong>
+            <p>通过 chi-squared test 判断观测到的行为漂移是否显著。</p>
+          </div>
+          <div class="split-note">
+            <strong>分类</strong>
+            <p>主导模式会被归类为 over-folding、over-calling、under-raising 或 sizing error 等类型。</p>
+          </div>
+          <div class="split-note">
+            <strong>经济信号</strong>
+            <p>每个偏差都会得到 EV opportunity estimate，用于决定 exploit priority。</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid-2" style="margin-top: 18px;">
+        <article class="prose-card reveal">
+          <div class="kicker">Proprietary 策略生成</div>
+          <h3>Exploit policy 通过相对 GTO 的受控偏移来生成。</h3>
+          <p>
+            `training/adjustment.py` 是 proprietary layer 的核心。它既不是训练神经网络，
+            也不是在线实时求 equilibrium，而是把统计上可信的 population deviation
+            转化成 exploitative frequency shifts。
+          </p>
+          <div class="code-block">prop_freq = gto_freq + alpha * delta * confidence_weight</div>
+          <ul class="detail-list">
+            <li><strong>`alpha`:</strong> 控制系统从 GTO 向 exploit 倾斜的激进程度。</li>
+            <li><strong>`delta`:</strong> 描述场域相对于 baseline 的偏移幅度。</li>
+            <li><strong>`confidence_weight`:</strong> 根据统计可靠性和样本量缩放调整幅度。</li>
+            <li><strong>Post-processing:</strong> action frequencies 会被 clamp、normalize，并附加 EV gain 与 reasoning。</li>
+          </ul>
+          <div class="badge-row">
+            <span class="badge">Over-folding -> 提高进攻频率</span>
+            <span class="badge">Over-calling -> 降低 bluff density</span>
+            <span class="badge">Under-raising -> 增加施压</span>
+          </div>
+        </article>
+
+        <article class="prose-card reveal">
+          <div class="kicker">Validation</div>
+          <h3>每个候选策略包在 release 前都会经过压力验证。</h3>
+          <p>
+            `training/validation.py` 会运行简化版 Monte Carlo 过程，比较 proprietary policy 与 GTO baseline
+            在 observed population tendencies 下的相对表现。它的目标不是声称实现完整 game-tree 级评估，
+            而是在部署前剔除明显弱或不稳定的策略改动。
+          </p>
+          <ul class="detail-list">
+            <li><strong>Holdout split:</strong> 将 spots 分成 training 与 holdout，以减少对同一批观测的过拟合。</li>
+            <li><strong>Simulation:</strong> hero 与 villain 的动作从各自 action-frequency distribution 中采样。</li>
+            <li><strong>Payoff model:</strong> 用简化 payoff matrix 估算不同 policy pairing 下的相对 EV。</li>
+            <li><strong>Outputs:</strong> aggregate EV gain、单 spot 平均 EV gain、holdout concordance 与 degenerate strategy flags。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell" id="api">
+      <div class="section-head">
+        <h2 class="reveal">API 与服务层</h2>
+        <p class="reveal">
+          后端在 HTTP 层刻意保持很薄，复杂度主要集中在 service layer。
+          FastAPI 暴露简洁 contract，而 `EngineService` 负责 strategy loading、`spot_key`
+          构建、三层查找、reporting 与版本感知检索。
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="kicker">路由分组</div>
+          <h3>Strategy、analysis 与 reporting 作为独立接口面暴露。</h3>
+          <ul class="stack-list">
+            <li><strong>/strategy</strong><span>单点策略查询、active version 与版本列表</span></li>
+            <li><strong>/analysis</strong><span>建立在 strategy lookup 结果上的 hand / spot analysis 流程</span></li>
+            <li><strong>/reports</strong><span>population summary、deviation ranking 与版本比较</span></li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <div class="kicker">Schemas</div>
+          <h3>Pydantic models 为各个产品面定义稳定 contract。</h3>
+          <p>
+            `GameState`、`ActionFrequencies`、`StrategyResponse`、`PopulationSummary`、`VersionInfo`
+            与 `DeviationReport` 等概念被 API response、tests、CLI 输出和前端渲染共享，
+            让线上产品路径保持严格且可预测。
+          </p>
+          <ul class="note-list">
+            <li><strong>Input:</strong> hero position、villain position、stack depth、board state 与 action sequence。</li>
+            <li><strong>Output:</strong> 对齐后的 GTO、population、proprietary frequencies，以及 reasoning 和 EV context。</li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <div class="kicker">EngineService</div>
+          <h3>运行时核心以内存加载、版本感知、artifact-backed 的方式工作。</h3>
+          <p>
+            服务启动时会从磁盘加载 GTO baseline、population tendencies 以及 active proprietary
+            strategy package。请求处理时，它直接在内存中解析 active package，而不是在线重新计算策略。
+          </p>
+          <pre class="diagram">FastAPI startup
+   │
+   ▼
+create EngineService
+   │
+   ├── load gto_baseline.json
+   ├── load population_data.json
+   ├── scan training/versions/*
+   └── resolve active version
+   ▼
+serve lookups from memory</pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell">
+      <div class="section-head">
+        <h2 class="reveal">运行时内部机制</h2>
+        <p class="reveal">
+          线上服务在拓扑上刻意保持简单，但在行为上并不简陋。
+          它的核心职责是把一个 `GameState` 转成稳定的 `StrategyResponse`：
+          找到正确 spot，加载对齐层，并返回结构一致的 comparison payload。
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="prose-card reveal">
+          <div class="kicker">Engine lookup behavior</div>
+          <h3>服务会为每次查询解析出三个对齐的策略视角。</h3>
+          <p>
+            对于每个请求，`EngineService` 都会先构建 canonical `spot_key`，然后加载对应的
+            GTO frequencies、observed population frequencies 和 active proprietary frequencies。
+            最终 response 会被组装成单一 joined structure，因此产品层不需要自己去调和分散数据源。
+          </p>
+          <ul class="detail-list">
+            <li><strong>GTO layer:</strong> 匹配 spot 的 baseline strategic frequencies。</li>
+            <li><strong>Population layer:</strong> observed field action frequencies 与 sample size。</li>
+            <li><strong>Proprietary layer:</strong> 当前 exploit package 的 frequencies 与 EV gain estimate。</li>
+            <li><strong>Reasoning:</strong> 基于主要偏差与 proprietary shift 构建出的确定性解释文本。</li>
+          </ul>
+        </article>
+
+        <article class="prose-card reveal">
+          <div class="kicker">Fallback 与连续性</div>
+          <h3>即使 live infrastructure 还不完整，产品也能保持可用。</h3>
+          <p>
+            后端本身内置 default 与 demo strategy fallback；前端则镜像 API types，并在后端不可用时
+            自动进入 demo mode。这样一来，产品在演示、设计迭代和独立前端开发阶段都能保持稳定。
+          </p>
+          <div class="split-note">
+            <strong>Backend fallback</strong>
+            <p>当 JSON 数据缺失或格式异常时，会回退到 demo records，保证服务仍可调用。</p>
+          </div>
+          <div class="split-note">
+            <strong>Frontend fallback</strong>
+            <p>当 API 请求失败时，web client 会自动切换到 demo mode，并继续渲染产品流程。</p>
+          </div>
+          <div class="split-note">
+            <strong>Operational effect</strong>
+            <p>即使全部 production dependencies 尚未正式接入，系统依然可以作为产品被展示和迭代。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell" id="data">
+      <div class="section-head">
+        <h2 class="reveal">数据架构</h2>
+        <p class="reveal">
+          当前系统是 artifact-first，而不是 database-first。这并不是架构缺漏，
+          而是当前阶段有意选择的 operating model：优先采用确定性 release package，
+          而不是一开始就引入更重的在线依赖。
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card reveal">
+          <div class="kicker">当前 source of truth</div>
+          <h3>版本化 JSON artifacts 驱动线上体验。</h3>
+          <ul class="stack-list">
+            <li><strong>solver/gto_baseline.json</strong><span>serving 与 training 共用的 baseline strategic reference</span></li>
+            <li><strong>training/population_data.json</strong><span>按 `spot_key` 聚合后的 observed population behavior</span></li>
+            <li><strong>training/proprietary_strategy.json</strong><span>当前 exploitative strategy package 的便捷副本</span></li>
+            <li><strong>training/versions/vN/*</strong><span>版本化策略快照、metadata 与 diff</span></li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <div class="kicker">持久化姿态</div>
+          <h3>Postgres 与 Redis 已被预置为 scale layers，但还不是 live center。</h3>
+          <p>
+            仓库里已经包含 database 与 cache 依赖，并在 `docker-compose` 中定义了 Postgres 和 Redis。
+            Parser 甚至还能直接产出 PostgreSQL-ready schema 与 COPY statements。但当前 live product path
+            还没有把这些服务接成核心依赖。
+          </p>
+          <ul class="note-list">
+            <li><strong>Postgres:</strong> 已与 parser outputs 对齐，适合接入更正式的历史数据存储。</li>
+            <li><strong>Redis:</strong> 已为 cache、queueing 和更高吞吐分发层做好准备。</li>
+            <li><strong>Today:</strong> 当前线上仍通过直接读取版本化 artifacts 来保持简单和低风险。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell">
+      <div class="section-head">
+        <h2 class="reveal">Solver 与 baseline 生成</h2>
+        <p class="reveal">
+          Solver 层位于线上 serving 上游。它的职责是构建并演进 GTO baseline，
+          而不是让生产路径依赖实时 solve latency。
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="prose-card reveal">
+          <div class="kicker">Reference 模式</div>
+          <h3>Curated GTO reference data 让系统即使没有本地 solver 也能运行。</h3>
+          <p>
+            `solver/gto_reference.py` 包含预构建 strategic reference spots。
+            这让平台拥有可移植的 baseline generation fallback，因此即使在没有安装 PioSOLVER 的环境里，
+            也依然可以进行开发、验证和产品迭代。
+          </p>
+        </article>
+
+        <article class="prose-card reveal">
+          <div class="kicker">PioSOLVER 模式</div>
+          <h3>当 solver infrastructure 可用时，UPI integration 支持更深的 baseline 扩展。</h3>
+          <p>
+            `solver/upi_client.py` 对 PioSOLVER 的 stdin/stdout protocol 做了封装。
+            配合 `batch_solver.py`，平台可以配置 tree、设置 board 与 bet-size、求解优先级 spots、
+            做 checkpoint，并把结果导出为 baseline artifacts。
+          </p>
+          <ul class="detail-list">
+            <li><strong>Tree setup:</strong> pot、board、effective stack、ranges 与 sizing trees 都可配置。</li>
+            <li><strong>Batch solving:</strong> spots 会逐个求解，并支持 checkpoint。</li>
+            <li><strong>Fallback behavior:</strong> 若求解失败，系统会退回 reference mode，而不是中断整条 pipeline。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell">
+      <div class="section-head">
+        <h2 class="reveal">Rust core 与 ingestion 层</h2>
+        <p class="reveal">
+          Rust 层是平台开始更像基础设施、而不只是应用代码的地方。
+          它负责处理对规模敏感的文本解析、结构化提取以及可复用的低层策略抽象。
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="prose-card reveal">
+          <div class="kicker">Parser</div>
+          <h3>大规模 hand-history 语料会以高吞吐方式转成结构化表。</h3>
+          <p>
+            `core/parser` 可以遍历 `.txt` hand histories 目录，把它们拆成单手，
+            解析 header、seat、action、board progression 与 summary lines，再把标准化输出流式写入
+            适合分析处理的 CSV。
+          </p>
+          <ul class="detail-list">
+            <li><strong>Outputs:</strong> `hands.csv`、`players.csv`、`actions.csv`。</li>
+            <li><strong>Concurrency:</strong> 内建并行 batch processing。</li>
+            <li><strong>Database bridge:</strong> parser 会自动产出 PostgreSQL COPY schema 与 load statements。</li>
+          </ul>
+        </article>
+
+        <article class="prose-card reveal">
+          <div class="kicker">Engine 抽象</div>
+          <h3>StrategyStore 与 spot primitives 为更快的 native serving 提供路径。</h3>
+          <p>
+            `core/engine` 包含 action-frequency container、三层策略记录、spot encoding 和 nearest-neighbor lookup。
+            它们目前还不是主 serving runtime，但如果平台要把更多 hot path 下沉到 Rust，这些正是所需的 primitives。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell" id="runtime">
+      <div class="section-head">
+        <h2 class="reveal">运行时服务模型</h2>
+        <p class="reveal">
+          线上产品路径被有意识地保持为轻量形态。平台直接从 disk-backed version outputs 中服务 strategy
+          artifacts，而不是按请求实时运行 solver 计算。这样能让响应行为保持简单、确定并且高效。
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card reveal">
+          <div class="kicker">查询流程</div>
+          <pre class="diagram">User input
+   │
+   ▼
+Web UI / CLI
+   │
+   ▼
+FastAPI endpoint
+   │
+   ▼
+EngineService.lookup_strategy()
+   │
+   ├── build spot_key
+   ├── load GTO spot
+   ├── load population spot
+   ├── load active proprietary spot
+   └── generate reasoning
+   ▼
+StrategyResponse</pre>
+        </article>
+        <article class="card reveal">
+          <div class="kicker">统一索引</div>
+          <h3>`spot_key` 是跨系统 contract</h3>
+          <p>
+            每个主要层都使用同一套 lookup 语言：
+          </p>
+          <pre class="diagram">GameState
+  ├── position
+  ├── villain_position
+  ├── stack_bb
+  ├── board
+  └── actions
+        │
+        ▼
+build_spot_key(...)
+        │
+        ▼
+nlhe_cash:{positions}:{stack}:{texture}:{actions}</pre>
+          <p>
+            正是这个单一索引，让 GTO lookup、population lookup、proprietary strategy retrieval、
+            deviation ranking 和 version diff 可以在不改变概念模型的前提下共同工作。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell">
+      <div class="section-head">
+        <h2 class="reveal">Solver、validation 与 release discipline</h2>
+        <p class="reveal">
+          这个技术栈的覆盖范围有意地大于当前线上路径。它已经包含 solver integration layer、
+          statistical deviation analysis、Monte Carlo validation 和正式的版本发布管理。
+          这些模块共同决定了它是一个 strategy platform，而不是一个单点模型接口。
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="kicker">Solver 层</div>
+          <h3>PioSOLVER integration 位于 serving 的上游。</h3>
+          <p>
+            `solver/` 包同时支持预构建 GTO reference data 与直接的 PioSOLVER UPI integration。
+            这意味着系统可以通过 solver-backed generation 持续演进 GTO baseline，
+            而不需要把线上 serving 绑到昂贵的实时 solve 操作上。
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <div class="kicker">Validation 层</div>
+          <h3>策略包会在 release 前经过检查。</h3>
+          <p>
+            Validation 阶段会通过 Monte Carlo simulation，将 proprietary 与 GTO policy
+            分别对着 population tendencies 做比较。输出指标包括 aggregate EV gain、单 spot gain、
+            holdout concordance 与 degenerate strategy detection。
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <div class="kicker">Release 层</div>
+          <h3>每一个 proprietary package 都被当作版本化产品 release 来管理。</h3>
+          <p>
+            `training/deploy.py` writes a new strategy snapshot, metadata, diff reports, and an active
+            pointer. That creates an auditable strategy history and allows the product to present release
+            progression rather than a single opaque current model.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell" id="platform">
+      <div class="section-head">
+        <h2 class="reveal">平台技术栈</h2>
+        <p class="reveal">
+          这个 repo 不是一个单一应用，而是一个由 ingestion、training、serving 与 product surfaces
+          共同组成的分层平台。一部分层已经进入关键路径，另一部分则是为下一阶段扩展预置好的脚手架。
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="kicker">核心栈</div>
+          <ul class="stack-list">
+            <li><strong>Rust</strong><span>Hand-history parsing, batch processing, CSV generation, schema emission</span></li>
+            <li><strong>Python</strong><span>Training pipeline, FastAPI service layer, strategy orchestration, CLI</span></li>
+            <li><strong>Next.js</strong><span>Product interface for strategy exploration, analysis, population review, and release visibility</span></li>
+          </ul>
+        </article>
+        <article class="card reveal">
+          <div class="kicker">主要运行时来源</div>
+          <ul class="stack-list">
+            <li><strong>Artifacts</strong><span>版本化 JSON 策略包是当前 live serving 的底层承载</span></li>
+            <li><strong>EngineService</strong><span>把 active package 加载到内存中，并暴露一致的 lookup 与 reporting 方法</span></li>
+            <li><strong>Pydantic</strong><span>在 service、tests、CLI 与 frontend 之间定义稳定 contract</span></li>
+          </ul>
+        </article>
+        <article class="card reveal">
+          <div class="kicker">扩展基础</div>
+          <ul class="stack-list">
+            <li><strong>PioSOLVER</strong><span>Integrated at the solver layer for deeper baseline generation when available</span></li>
+            <li><strong>Postgres</strong><span>Provisioned in infrastructure and aligned with parser outputs for formalized data persistence</span></li>
+            <li><strong>Redis</strong><span>Provisioned for cache and future workload distribution when serving moves beyond artifact-only paths</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell">
+      <div class="section-head">
+        <h2 class="reveal">仓库拓扑</h2>
+        <p class="reveal">
+          仓库的组织方式是围绕系统职责，而不是围绕框架边界。
+          这很重要，因为当它被视作一条 production pipeline 来理解时，整个架构会非常清晰：
+          ingest、normalize、model、validate、release、serve、present。
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="prose-card reveal">
+          <div class="kicker">主要模块</div>
+          <h3>每个顶层目录都对应清晰且独立的技术职责。</h3>
+          <ul class="detail-list">
+            <li><strong>`core/`:</strong> Rust-native parsing，以及面向性能敏感路径的低层策略抽象。</li>
+            <li><strong>`solver/`:</strong> GTO reference generation、PioSOLVER integration、batch solve orchestration 与 prioritized spot generation。</li>
+            <li><strong>`training/`:</strong> population aggregation、deviation ranking、proprietary adjustment、validation、deployment 与 version management。</li>
+            <li><strong>`api/`:</strong> FastAPI application、schemas、routers 与 `EngineService` 运行时 lookup 逻辑。</li>
+            <li><strong>`web/`:</strong> 呈现 overview、analyze、population 与 versions workflow 的 Next.js 产品界面。</li>
+            <li><strong>`cli/`:</strong> 面向 research、debugging、training trigger 和服务侧检查的 operator tooling。</li>
+            <li><strong>`output/`:</strong> 对外技术材料与架构简报产物。</li>
+          </ul>
+        </article>
+
+        <article class="prose-card reveal">
+          <div class="kicker">架构含义</div>
+          <h3>即使部分层仍然轻量，这个 repo 也已经表现得像一个平台型 monorepo。</h3>
+          <p>
+            真正值得注意的，不只是这里同时用了多种语言，而是每种语言都有清晰角色。
+            Rust 负责 ingestion 和未来偏性能导向的 primitives，Python 负责 modeling 与 serving，
+            web 层则专注于产品交付。这样的分层减少了偶然耦合，也让各层可以独立加固，而不必整体重写。
+          </p>
+          <div class="code-block">core/        - native ingestion and engine primitives
+solver/      - baseline generation
+training/    - offline strategy production
+api/         - online delivery
+web/         - product surface
+cli/         - operator interface</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell">
+      <div class="section-head">
+        <h2 class="reveal">产品界面与操作接口</h2>
+        <p class="reveal">
+          对外产品是 web interface，但仓库里还包含直接可用的 CLI，以及通过 tests 逐步成长的内部质量层。
+          它们共同让平台既能作为产品使用，也能作为工程系统运转。
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="prose-card reveal">
+          <div class="kicker">Web</div>
+          <h3>Next.js 产品层</h3>
+          <p>
+            Web application 提供 overview、analysis、population 与 versions 页面。
+            它的职责不是自己执行策略计算，而是把后端返回的三层对齐结果转换成可用的产品体验。
+          </p>
+        </article>
+        <article class="prose-card reveal">
+          <div class="kicker">CLI</div>
+          <h3>操作与研究接口</h3>
+          <p>
+            CLI 直接镜像 service layer，支持 interactive analysis、spot lookup、
+            version inspection、population stats 和 training trigger。
+            它是开发者与策略研究人员摩擦最低的 operator interface。
+          </p>
+        </article>
+        <article class="prose-card reveal">
+          <div class="kicker">Testing</div>
+          <h3>当前质量状态</h3>
+          <p>
+            Integration tests 已覆盖 engine initialization、核心 API contract、version behavior、
+            spot-key formatting、deviation ranking 与关键 endpoint response。
+            当前测试集最强的是 smoke 与 contract 层，后续仍可继续加深 solver、training 与 parser 验证。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell">
+      <div class="section-head">
+        <h2 class="reveal">策略对象结构</h2>
+        <p class="reveal">
+          整个平台都围绕一个以 spot 为键、以对齐 action-frequency distribution 为表现形式的
+          canonical strategy object 运行。正是这种共同数据形状，让 solver outputs、population observations、
+          proprietary policy、API schemas、CLI tables 和 web 产品能够彼此互通。
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="prose-card reveal">
+          <div class="kicker">Spot 身份</div>
+          <h3>`spot_key` 把一个牌局情境压缩成稳定的 lookup address。</h3>
+          <p>
+            系统并不使用完整原始 hand history 作为查询身份，而是把与决策相关的状态提炼成紧凑的
+            canonical key，并在离线产物与在线 lookup 中重复使用。
+          </p>
+          <div class="code-block">nlhe_cash:{positions}:{stack_depth}:{board_texture}:{action_sequence}</div>
+          <ul class="detail-list">
+            <li><strong>Positions:</strong> hero 与 villain 的位置上下文，例如 BTN、SB、BB、CO。</li>
+            <li><strong>Stack depth:</strong> 以大盲为单位的 effective stack 抽象。</li>
+            <li><strong>Board texture:</strong> 用于 postflop matching 的简化 board-state 编码。</li>
+            <li><strong>Action sequence:</strong> 截止当前决策点的 betting history 压缩表示。</li>
+          </ul>
+        </article>
+
+        <article class="prose-card reveal">
+          <div class="kicker">Strategy payload</div>
+          <h3>所有层最终都会收敛成 action frequencies 加运行上下文。</h3>
+          <p>
+            API response 会组合三组对齐的 action distribution，并附上理解这些分布所需的 metadata，
+            包括 population 侧的 sample size、proprietary 侧的 EV lift 与 version info，以及解释为何
+            exploit package 偏离 baseline 的 reasoning。
+          </p>
+          <div class="code-block">{
+  spot_key,
+  gto: { action_freqs },
+  population: { action_freqs, sample_size },
+  proprietary: { action_freqs, ev_gain_estimate, version },
+  reasoning
+}</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell">
+      <div class="section-head">
+        <h2 class="reveal">版本产物模型</h2>
+        <p class="reveal">
+          当前系统里一个非常强的工程决策，是把 proprietary strategy 当作 release artifact 来管理，
+          而不是当成一个可变的黑盒。这让策略层变得可检查、可比较，也可回滚。
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card reveal">
+          <div class="kicker">Release 包结构</div>
+          <pre class="diagram">training/versions/
+  active.json
+  v1/
+    strategy.json
+    metadata.json
+    diff_vs_previous.md
+  v2/
+    strategy.json
+    metadata.json
+    diff_vs_previous.md
+  vN/
+    ...</pre>
+          <p>
+            active pointer 把 release selection 与 release contents 分离开来，
+            这对 promotion、rollback 和并排检查都非常有帮助。
+          </p>
+        </article>
+
+        <article class="prose-card reveal">
+          <div class="kicker">工程收益</div>
+          <h3>版本化做的远不只是给快照起名字。</h3>
+          <ul class="detail-list">
+            <li><strong>Auditability:</strong> 每个已部署策略包都有 metadata，并在历史序列中占据明确位置。</li>
+            <li><strong>Comparability:</strong> 产品可以展示 release-to-release 的 coverage 与 EV lift 变化。</li>
+            <li><strong>Safety:</strong> active pointer 让 rollback 成为文件级切换，而不是重新训练事件。</li>
+            <li><strong>Governance:</strong> release notes 与 metadata 构成了正式 promotion discipline 的起点。</li>
+            <li><strong>Portability:</strong> artifact package 可以跨环境迁移，而不需要线上重训。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell">
+      <div class="section-head">
+        <h2 class="reveal">前端与产品数据流</h2>
+        <p class="reveal">
+          Web application 不只是 presentation layer，它也是平台技术决策真正被用户感知到的地方：
+          版本感知、三层策略对比、population insight 与 fallback continuity 都在这里显性化。
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="prose-card reveal">
+          <div class="kicker">客户端架构</div>
+          <h3>Next.js 作为后端 contract 的结构化消费者。</h3>
+          <p>
+            前端通过 typed API client 请求 strategy、reports 和 version information。
+            它镜像后端 response shape，而不是再发明一套自己的数据模型，这让产品逻辑更薄，也让 UI 迭代更安全。
+          </p>
+          <ul class="detail-list">
+            <li><strong>Overview:</strong> 总结当前 package 状态与关键机会点。</li>
+            <li><strong>Analyze:</strong> 收集 spot 输入，并解析三层策略对比结果。</li>
+            <li><strong>Population:</strong> 排序广义偏差与机会簇。</li>
+            <li><strong>Versions:</strong> 展示 release history、active package 状态与对比元数据。</li>
+          </ul>
+        </article>
+
+        <article class="prose-card reveal">
+          <div class="kicker">Resilience by design</div>
+          <h3>Demo mode 与 API fallback 让产品面保持可运营。</h3>
+          <p>
+            Web 层一个很实用的设计是：当后端不可用时，它可以平滑降级到 demo data。
+            这让产品团队在基础设施尚未完整、甚至离线的情况下，仍然拥有稳定的设计、演示与内部评审界面。
+          </p>
+          <div class="split-note">
+            <strong>Business value</strong>
+            <p>界面可以持续保持 presentation-ready，这对融资、合作伙伴演示和并行设计工作都很有价值。</p>
+          </div>
+          <div class="split-note">
+            <strong>Engineering value</strong>
+            <p>前后端可以半独立演进，而不会因为每次改动都彼此阻塞。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell">
+      <div class="section-head">
+        <h2 class="reveal">基础设施姿态</h2>
+        <p class="reveal">
+          基础设施层面的准备其实领先于当前运行时形态。一些依赖已经被预置，
+          是因为系统在设计时就把下一阶段考虑进去了，哪怕当前在线路径还不依赖它们。
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="kicker">当前 live dependency 形态</div>
+          <h3>低复杂度 serving</h3>
+          <p>
+            当前线上系统只依赖 API 进程、文件系统中的 artifacts 与前端即可运行。
+            这让部署保持简单，也减少了对外可用产品所需的活动部件数量。
+          </p>
+        </article>
+        <article class="card reveal">
+          <div class="kicker">已预置但尚非中心</div>
+          <h3>Postgres 与 Redis 是战略层，而不是装饰层。</h3>
+          <p>
+            它们之所以存在，是因为 parser output、training history 与更高体量的 serving path
+            最终都会受益于持久化存储与缓存。它们今天还不在 hot path 中，应理解为 staged rollout，
+            而不是架构混乱。
+          </p>
+        </article>
+        <article class="card reveal">
+          <div class="kicker">部署含义</div>
+          <h3>系统可以渐进扩展。</h3>
+          <p>
+            因为 artifacts 已经划出了清晰边界，平台完全可以渐进式地引入 formal data stores、
+            cache layers 和更丰富的 orchestration，而不必经历一次高风险的全栈重写。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell">
+      <div class="section-head">
+        <h2 class="reveal">工程重点与下一阶段</h2>
+        <p class="reveal">
+          从技术尽调视角看，关键问题不是这个 repo 是否还需要继续建设。答案显然是需要。
+          更关键的问题在于，这些工作究竟是建立在可信基础上的 extension work，
+          还是用来拯救脆弱原型的 rescue work。这个仓库里的证据，支持的是前者。
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="prose-card reveal">
+          <div class="kicker">近期重点</div>
+          <h3>下一层投入应该是 operational hardening。</h3>
+          <ul class="detail-list">
+            <li><strong>Persistence:</strong> 把更多 training history、release 与 raw parse output 迁入正式存储。</li>
+            <li><strong>Observability:</strong> 增加 release telemetry、endpoint monitoring 与 artifact integrity checks。</li>
+            <li><strong>Promotion workflow:</strong> 正式化策略包从 training output 到 active deployment 的流转机制。</li>
+            <li><strong>Coverage:</strong> 扩大 solver-backed baseline 覆盖面，以及更多 spots / texture 的 population coverage。</li>
+            <li><strong>Validation depth:</strong> 强化 holdout methodology，并引入更丰富的 simulation 或 benchmark evaluation。</li>
+          </ul>
+        </article>
+
+        <article class="prose-card reveal">
+          <div class="kicker">为什么重要</div>
+          <h3>这个平台已经过了“证明基本技术可行性”的阶段。</h3>
+          <p>
+            这个仓库已经证明：团队具备 ingest raw data、生产结构化统计、推导 exploit strategy、
+            做 version release、对外 serving，并通过产品界面呈现结果的能力。接下来的问题不再是
+            这种系统能否存在，而是它应该以多快速度演进成更稳健的决策平台。
+          </p>
+          <div class="badge-row">
+            <span class="badge">技术主干可信</span>
+            <span class="badge">扩展路径清晰</span>
+            <span class="badge">已有 release discipline</span>
+            <span class="badge">产品界面已可用</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell">
+      <div class="grid-2">
+        <article class="card reveal">
+          <div class="kicker">成熟度判断</div>
+          <h3>基础层已完整，运行时则有意识地保持简化。</h3>
+          <p>
+            平台已经具备一个长期可持续的策略产品所需的关键层：
+            ingestion、baseline generation、population modeling、exploitative adjustment、validation、
+            release management、API delivery 以及 user-facing interfaces。当前的主要简化不在于架构覆盖面，
+            而在于它有意识地把线上路径保持为 artifact-backed。
+          </p>
+        </article>
+        <article class="card reveal">
+          <div class="kicker">扩展路径</div>
+          <h3>下一步应是更深的工程化，而不是重新设计。</h3>
+          <ul class="note-list">
+            <li><strong>Data:</strong> 把更多历史与派生 artifacts 迁入持久化存储。</li>
+            <li><strong>Serving:</strong> 随着请求量增长，引入 cache 与更丰富的 runtime orchestration。</li>
+            <li><strong>Strategy:</strong> 提高 solver-backed baseline coverage，并继续打磨 exploit generation。</li>
+            <li><strong>Platform:</strong> 强化 observability、promotion workflow、rollback 与 release governance。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell">
+      <div class="grid-1">
+        <article class="prose-card reveal">
+          <div class="kicker">当前架构现实</div>
+          <h3>尽管线上路径仍刻意保持收敛，但平台级基础已经具备。</h3>
+          <p>
+            理解这个 proprietary exploit platform 当前成熟度的最清晰方式是：
+            它不是一个包着几个硬编码 demo 的玩具前端，但也还不是一个完全工业化的策略云平台。
+            它已经具备真实 ingestion、真实 population modeling、真实 deviation analysis、真实策略版本化，
+            以及真实 serving interface。同时，它也仍在生产路径上做有意识的简化，
+            通过直接服务 versioned artifacts 来避免一次性引入所有重依赖。
+          </p>
+          <p>
+            这种平衡非常重要。它意味着系统已经展示出可信的技术主干，同时仍保持产品路径稳定、可检查、易于演进。
+            下一阶段不是概念层面的重启，而是把仓库中已经显性的能力进一步工程化：
+            更正式的持久化、更强的 runtime orchestration、更丰富的 solver-backed baseline production，
+            以及在必要处更深的 native execution。
+          </p>
+          <div class="badge-row">
+            <span class="badge">已有 ingestion</span>
+            <span class="badge">已有 training</span>
+            <span class="badge">已有 validation</span>
+            <span class="badge">已有 versioning</span>
+            <span class="badge">已有 serving</span>
+            <span class="badge">scale layers 已准备</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell">
+      <div class="band reveal">
+        <div class="band-grid">
+          <div>
+            <div class="panel-label">当前架构姿态</div>
+            <h2>研究级深度，加上产品级交付界面。</h2>
+            <p>
+              平台已经把数据 ingestion、策略构建、release management 和 user-facing interface 统一起来。
+              在当前形态下，它偏向通过 artifacts 来实现低复杂度、高可解释的 serving，
+              同时仍为更深的持久化、缓存和 solver-backed 扩展保留空间。
+            </p>
+          </div>
+          <div>
+            <ul>
+              <li>Artifact-backed serving 在保留 release discipline 的同时，降低了线上复杂度。</li>
+              <li>版本化策略包让 coverage、gain 与 change 拥有具体可追踪的历史。</li>
+              <li>Rust、Python 与 web 层已经按职责清晰分工，而不是揉成单体。</li>
+              <li>数据库、缓存和更丰富的 runtime execution path 已作为扩展层准备好，而不是空泛占位。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="appendix">
+      <div class="section-head">
+        <h2 class="reveal">附录</h2>
+        <p class="reveal">
+          支撑这份页面的技术材料可与该页面一并查看。
+        </p>
+      </div>
+      <div class="grid-2">
+        <article class="card reveal">
+          <div class="kicker">主要参考</div>
+          <h3>源文档</h3>
+          <p>
+            以下材料构成了本简报的技术依据，并以配套文档形式保留。
+          </p>
+          <div class="appendix-links">
+            <a href="./technical_walkthrough.md">Technical walkthrough</a>
+            <a href="./architecture_diagram.md">Architecture diagrams</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="kicker">受众</div>
+          <h3>可直接对外的技术叙事</h3>
+          <p>
+            该页面面向合伙人、投资人及高级利益相关方，直接用于评估系统设计、产品化纪律与技术深度。
+          </p>
+          <p>
+            由 Jacky 编写。
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <div class="footer-card">
+      平台简报 - Proprietary Exploit - by Jacky。本静态页面基于平台的技术系统文档与架构图整理生成，由 Jacky 编写。
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+  </script>
+</body>
+</html>
